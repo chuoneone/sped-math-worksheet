@@ -78,9 +78,13 @@ description: 數題數題 (特教數學雙版本點讀報讀學習單生成器) 
    - ❌ 禁止 LaTeX 斜線純文字寫法（如 `1/2`）。
    - ⚠️ 若題目含根號 (\(\sqrt{x}\))，引入 KaTeX 進行靜態渲染。
 
-2. **Word (.docx) 呈現（原生 OMML 方程式）**：
-   - 數學式必須插入 Word 原生 Office Math Markup Language (OMML) 方程式物件。
-   - 技術實現：在 Python 腳本中，利用 `python-docx`、`lxml` 與微軟官方 `MML2OMML.XSL` 轉換器，將 MathML XML 轉換為 OMML 並 append 至 Word 段落。
+2. **Word (.docx) 呈現（原生 OMML 方程式 - 鐵則）**：
+   - 數學式**一律必須插入 Word 原生 Office Math Markup Language (OMML) 方程式物件**（嚴禁文字字串、嚴禁純文字 LaTeX 代碼、嚴禁貼圖）。
+   - **字體與大小規範**：
+     - 字體全面採用 `芫荽` (Iansui)。
+     - 數學式大小嚴格設定為 **14 號字** (`<w:sz w:val="28"/>` 與 `<w:szCs w:val="28"/>`)。
+     - 數學式必須為 **正體非斜體 (Upright / Non-Italic)**（加入 `<m:nor/>` 與 `<w:i w:val="0"/>`）。
+   - **技術實現**：在 Python 腳本中，利用 `python-docx`、`lxml` 與微軟官方 `MML2OMML.XSL` 轉換器，將 MathML XML 轉換為 OMML 並 append 至 Word 段落。
    - ⚠️ **注意 XML 轉義**：除號使用 Unicode 符號 `÷`，乘號使用 `×`。
 
 ---
