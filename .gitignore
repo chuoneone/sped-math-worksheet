@@ -1,5 +1,5 @@
 # 忽略所有非 sped-math-worksheet 相關的檔案
-# 只追蹤：examples/, .agents/, SKILL.md, README.md
+# 只追蹤：examples/, scripts/, SKILL.md, README.md, requirements.txt
 
 # 影片 / 音訊
 *.mp4
@@ -33,3 +33,6 @@
 desktop.ini
 .DS_Store
 Thumbs.db
+
+__pycache__/
+out/
